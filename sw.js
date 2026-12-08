@@ -1,4 +1,4 @@
-const V='mtm-shell-1.0.0-r4';
+const V='mtm-shell-1.0.0';
 const SHELL=['./','index.html','icon-180.png','icon-192.png','logo.png','logo@2x.png','favicon-48.png'];
 
 self.addEventListener('install',event=>{
@@ -14,10 +14,6 @@ self.addEventListener('install',event=>{
 
 self.addEventListener('message',event=>{
   if(event.data&&event.data.type==='MTM_SKIP_WAITING')self.skipWaiting();
-  if(event.data&&event.data.type==='MTM_ALARM'){
-    const d=event.data;
-    event.waitUntil(self.registration.showNotification(d.title||'انتهت جلسة MTM',{body:d.body||'حان وقت المتابعة',tag:'mtm-focus-alarm',renotify:true,requireInteraction:true,vibrate:[300,150,300,150,600],icon:'icon-180.png',badge:'favicon-48.png'}));
-  }
 });
 
 self.addEventListener('activate',event=>{
