@@ -1,41 +1,79 @@
-const V='mtm-shell-1.0.0';
-const SHELL=['./','index.html','icon-180.png','icon-192.png','logo.png','logo@2x.png','favicon-48.png'];
+/* MTM service worker — GitHub Pages friendly */
+const CACHE_PREFIX = 'mtm-app-';
+const CACHE_NAME = CACHE_PREFIX + '1.0.1';
+const APP_SHELL = [
+  './',
+  './index.html',
+  './manifest.json',
+  './favicon-32.png',
+  './favicon-48.png',
+  './icon-180.png',
+  './icon-192.png',
+  './icon-512.png',
+  './logo.png',
+  './logo@2x.png'
+];
 
-self.addEventListener('install',event=>{
-  event.waitUntil(
-    caches.open(V)
-      .then(cache=>cache.addAll(SHELL))
-      .then(()=>{
-        // First installation activates normally; later versions wait for the user's choice.
-        if(!self.registration.active)return self.skipWaiting();
-      })
-  );
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(APP_SHELL);
+    // First installation can take control immediately; later versions wait
+    // for the user's explicit choice in MTM's update prompt.
+    const existing = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (existing.length === 0) await self.skipWaiting();
+  })());
 });
 
-self.addEventListener('message',event=>{
-  if(event.data&&event.data.type==='MTM_SKIP_WAITING')self.skipWaiting();
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME).map(name => caches.delete(name)));
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener('activate',event=>{
-  event.waitUntil(
-    caches.keys()
-      .then(keys=>Promise.all(keys.filter(key=>key.startsWith('mtm-shell-')&&key!==V).map(key=>caches.delete(key))))
-      .then(()=>self.clients.claim())
-  );
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'MTM_SKIP_WAITING') self.skipWaiting();
 });
 
-self.addEventListener('fetch',event=>{
-  const request=event.request,url=new URL(request.url);
-  if(request.method!=='GET'||url.origin!==location.origin)return;
-  event.respondWith(
-    fetch(request).then(response=>{
-      if(response.ok){const copy=response.clone();caches.open(V).then(cache=>cache.put(request,copy));}
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Always check the network first for page navigations so published updates
+  // can be discovered; use the cached shell if the device is offline.
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          cache.put('./index.html', response.clone());
+        }
+        return response;
+      } catch (error) {
+        return (await caches.match('./index.html')) || (await caches.match('./'));
+      }
+    })());
+    return;
+  }
+
+  // App-shell assets: cached response first, then network.
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response && response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(request, response.clone());
+      }
       return response;
-    }).catch(()=>caches.match(request).then(cached=>cached||caches.match('index.html')))
-  );
-});
-
-self.addEventListener('notificationclick',event=>{
-  event.notification.close();
-  event.waitUntil(self.clients.matchAll({type:'window'}).then(list=>list.length?list[0].focus():self.clients.openWindow('./')));
+    } catch (error) {
+      return Response.error();
+    }
+  })());
 });
