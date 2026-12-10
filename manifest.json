@@ -2,7 +2,7 @@
   "id": "./",
   "name": "MTM — Make Time Matter",
   "short_name": "MTM",
-  "description": "وقتك.. علمك.. رحلتك. برنامج لتنظيم وقت المذاكرة والتركيز والمحافظة على الصلاة.",
+  "description": "وقتك.. علمك.. رحلتك. MTM v1.2.0",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -12,7 +12,17 @@
   "background_color": "#faf6ea",
   "theme_color": "#6b7a3a",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MTM — Make Time Matter | 1.0.0</title>
+<title>MTM — Make Time Matter | 1.2.0</title>
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico">
 <link rel="manifest" href="./manifest.json">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#6b7a3a"><meta name="application-name" content="Make Time Matter"><meta name="description" content="MTM — Your time. Your knowledge. Your journey."><meta name="theme-color" content="#6b7a3a"><meta name="version" content="1.0.0"><meta name="apple-mobile-web-app-title" content="Make Time Matter"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#6b7a3a"><meta name="application-name" content="Make Time Matter"><meta name="description" content="MTM — Your time. Your knowledge. Your journey."><meta name="theme-color" content="#6b7a3a"><meta name="version" content="1.2.0"><meta name="apple-mobile-web-app-title" content="Make Time Matter"><link rel="apple-touch-icon" href="icon-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#faf6ea;--card:#fff;--tx:#2b2f23;--mu:#7b7f72;--ol:#6b7a3a;--ol2:#e8ecd6;--bd:#e6e1cf}
@@ -184,11 +184,11 @@ const HAS=[[...KURSI],[...MU3[0]],[...MU3[1]],[...MU3[2]]];
 const HASV=[['قُل لَّن يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا ۚ وَعَلَى اللَّهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ','سورة التوبة: 51',1,'التوكل على الله طمأنينة وحماية من الخوف والوسواس.',[[9,51,51]]],['بِاسْمِ اللَّهِ أَرْقِيكَ، مِنْ كُلِّ شَيْءٍ يُؤْذِيكَ، مِنْ شَرِّ كُلِّ نَفْسٍ أَوْ عَيْنِ حَاسِدٍ، اللَّهُ يَشْفِيكَ، بِاسْمِ اللَّهِ أَرْقِيكَ','رواه مسلم (2186) — رقية جبريل للنبي ﷺ'],['أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ','رواه البخاري (3371) — كان النبي ﷺ يعوّذ بها الحسن والحسين'],['كَانَ إِذَا اشْتَكَى يَقْرَأُ عَلَى نَفْسِهِ بِالْمُعَوِّذَاتِ وَيَنْفُثُ','رواه البخاري (5016) — عن عائشة رضي الله عنها'],['الْعَيْنُ حَقٌّ','رواه البخاري (5740) ومسلم (2187)']];
 const SLP=[[C.sleep[0][0],C.sleep[0][1],1,1,C.sleep[0][4]],['بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا','رواه البخاري (6324)',0,1],['قُلْ هُوَ اللَّهُ أَحَدٌ • قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ • قُلْ أَعُوذُ بِرَبِّ النَّاسِ','ينفث في كفيه ويمسح بهما جسده ثلاثًا — رواه البخاري (5017)',0,3,[[112,1,4],[113,1,5],[114,1,6]]]];
 const WAKE=[['الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ','رواه البخاري (6312)',0,1]];
-const VER='1.0.0';let ALARMS=[];
+const VER='1.2.0';let ALARMS=[];
 const SALT='اللهم صلِّ وسلم على نبينا محمد ﷺ';const band=n=>`<div class=pb>${Array(n).fill(SALT).join(' ✦ ')}</div>`;
 const hlt=i=>{let t=esc(i[0]);let h=i[5]||'';if(!h&&/رواه/.test(i[1]||'')){const rules=[[/عِلْمًا|الْعِلْم|يَلْتَمِسُ فِيهِ عِلْمًا|يُفَقِّهْهُ فِي الدِّينِ|تَعَلَّمَ الْقُرْآنَ|عَلَّمَهُ/,'العلم'],[/احْرِصْ عَلَى مَا يَنْفَعُكَ|يَنْفَعُكَ/,'النفع والعمل'],[/الصَّبْر|يَتَصَبَّرْ|صَبَرَ/,'الصبر'],[/الصَّلَاة|الصَّلَوَات|الْمَسْجِد/,'الصلاة'],[/الصَّدَقَةَ جَارِيَةٍ|عِلْمٍ يُنْتَفَعُ بِهِ|وَلَدٍ صَالِحٍ/,'العمل النافع'],[/أَدْوَمُهَا وَإِنْ قَلَّ/,'الاستمرار']];for(const [re] of rules){const m=i[0].match(re);if(m){h=m[0];break}}}if(h){const x=esc(h);const at=t.indexOf(x);if(at>=0)t=t.slice(0,at)+'<mark>'+t.slice(at,at+x.length)+'</mark>'+t.slice(at+x.length)}return i[2]?'﴿'+t+'﴾':t};
 // ===== recitation (stream on demand from everyayah.com; per-reciter optional offline download) =====
-const REC=[['Minshawy_Murattal_128kbps','محمد صديق المنشاوي'],['mahmoud_ali_al_banna_32kbps','محمود علي البنا'],['Yasser_Ad-Dussary_128kbps','ياسر الدوسري'],['Ali_Jaber_64kbps','علي جابر'],['Husary_128kbps','محمود خليل الحصري'],['Abdul_Basit_Murattal_192kbps','عبد الباسط عبد الصمد'],['Ahmed_Neana_128kbps','أحمد نعينع'],['Mustafa_Ismail_48kbps','مصطفى إسماعيل (السور الـ114 كاملة)']];
+const REC=[['Minshawy_Murattal_128kbps','محمد صديق المنشاوي'],['mahmoud_ali_al_banna_32kbps','محمود علي البنا'],['Yasser_Ad-Dussary_128kbps','ياسر الدوسري'],['Ali_Jaber_64kbps','علي جابر'],['Husary_128kbps','محمود خليل الحصري'],['Abdul_Basit_Murattal_192kbps','عبد الباسط عبد الصمد'],['Ahmed_Neana_128kbps','أحمد نعينع'],['Mustafa_Ismail_48kbps','مصطفى إسماعيل (السور الـ114 كاملة)'],['Rifaat_External','محمد رفعت (مقاطع خارجية — مجوّد)']];
 const RECX=[['Alafasy_128kbps','مشاري العفاسي'],['MaherAlMuaiqly128kbps','ماهر المعيقلي'],['Hudhaify_128kbps','علي الحذيفي'],['Abdullah_Basfar_192kbps','عبد الله بصفر'],['Hani_Rifai_192kbps','هاني الرفاعي'],['Husary_Muallim_128kbps','الحصري (المعلّم)'],['Minshawy_Mujawwad_192kbps','المنشاوي (مجوّد)'],['Abdul_Basit_Mujawwad_128kbps','عبد الباسط (مجوّد)'],['Muhammad_Jibreel_128kbps','محمد جبريل'],['Muhammad_Ayyoub_128kbps','محمد أيوب'],['Khaalid_Abdullaah_al-Qahtaanee_192kbps','خالد القحطاني'],['Abdullah_Matroud_128kbps','عبد الله مطرود']];
 const SURAH_N=['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
 const AYAH_N=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
@@ -215,7 +215,7 @@ function qpInner(k){const st=QS.key===k?QS.state:'idle',m=QS.key===k?QS.msg:'';
 const qpHTML=i=>`<div class=qp data-k="${qkey(i)}">${qpInner(qkey(i))}</div>`;
 function qRefresh(){document.querySelectorAll('.qp').forEach(e=>{e.innerHTML=qpInner(e.dataset.k)});document.querySelectorAll('.qs').forEach(e=>{e.innerHTML=qsInner(e.dataset.k)})}
 function qSet(st,m){QS.state=st;QS.msg=m||'';qRefresh()}
-async function qLoad(){const f=QS.rec||qrec(),file=QS.files[QS.i],{src,cached}=await qSrc(f,file);
+async function qLoad(){const f=QS.rec||qrec(),file=QS.files[QS.i];if(f==='Rifaat_External'){qSet('error','تلاوات الشيخ محمد رفعت المجوّدة متاحة كمقاطع خارجية، ولم نتحقق من أرشيف مرخّص مقسّم آيةً بآية. افتح صفحة مصادره: https://www.youtube.com/results?search_query=الشيخ+محمد+رفعت+تلاوات+مجودة');return}const {src,cached}=await qSrc(f,file);
  if(!cached&&!navigator.onLine)return qSet('error','لا يوجد اتصال بالإنترنت ولم يُحمَّل هذا الملف مسبقًا.');
  const urls=cached?[src]:qCandidates(f,file);let lastErr=null;
  for(let ix=0;ix<urls.length;ix++){
@@ -226,7 +226,7 @@ async function qLoad(){const f=QS.rec||qrec(),file=QS.files[QS.i],{src,cached}=a
  const missing=f==='Mustafa_Ismail_48kbps'?'هذا الملف غير موجود في الأرشيف المتاح لتلاوات الشيخ مصطفى إسماعيل. الأرشيف موثّق بأنه يحتوي 2,017 ملفًا فقط من أصل 6,236 آية؛ لم نستبدل صوته بقارئ آخر. جرّب آية أخرى أو اختر قارئًا آخر من الإعدادات.':'تعذر تشغيل هذا الملف من المصدر. تحقق من الاتصال ثم أعد المحاولة.';
  qSet('error',missing);
 }
-window.qStart=async k=>{if(playing())return toast('انتظر انتهاء تنبيه المؤقت أو أوقفه أولًا');if(F&&F.phase==='focus'&&!F.paused)return toast('التلاوة غير متاحة أثناء جلسة التركيز');
+window.qStart=async k=>{if(MTM_RADIO&&!MTM_RADIO.paused)MTM_RADIO.pause();if(playing())return toast('انتظر انتهاء تنبيه المؤقت أو أوقفه أولًا');if(F&&F.phase==='focus'&&!F.paused)return toast('التلاوة غير متاحة أثناء جلسة التركيز');
  if(!QA){QA=new Audio();QA.preload='none';QA.onended=()=>{QS.i++;if(QS.i<QS.files.length)qLoad();else if(L('qrep',false)){QS.i=0;qLoad()}else{const was=QS.surah;QS.i=0;qSet('idle','');if(was)salGate(null,'أتممت الاستماع للسورة كاملة')}};QA.onerror=()=>{}}
  try{QA.pause()}catch{}QS={...QS,key:k,rec:null,surah:null,files:qfiles(qspec(k)),i:0,state:'loading',msg:'جارٍ تحميل التلاوة…'};qRefresh();await qLoad()};
 window.qPauseBtn=()=>{if(QA&&QS.state==='playing'){QA.pause();qSet('paused','')}};
@@ -236,7 +236,7 @@ const favs=()=>L('favs',[]);
 function qsInner(k){const st=QS.key===k?QS.state:'idle',m=QS.key===k?QS.msg:'',id=k.slice(2);
  const main=st==='playing'?`<button onclick="qPauseBtn()">⏸ إيقاف مؤقت</button>`:st==='paused'?`<button class=p onclick="qResume('${k}')">▶ استكمال</button>`:st==='loading'?`<button disabled>… جارٍ التحميل</button>`:`<button class=p onclick="qsPlay('${id}')">▶ تشغيل السورة</button>`;
  return `<div class=row>${main}${st!=='idle'&&QS.key===k?`<button onclick="qStopAll()">■ إيقاف</button>${QS.files.length>1?`<span class=mu>الآية ${QS.i+1} / ${QS.files.length}</span>`:''}`:''}</div>${m?`<div class=mu style="color:${st==='error'?'#b33':'inherit'}">${esc(m)}</div>`:''}`}
-window.qsPlay=async id=>{const f=favs().find(x=>x.id===id);if(!f)return;if(playing())return toast('انتظر انتهاء تنبيه المؤقت أو أوقفه أولًا');if(F&&F.phase==='focus'&&!F.paused)return toast('التلاوة غير متاحة أثناء جلسة التركيز');
+window.qsPlay=async id=>{if(MTM_RADIO&&!MTM_RADIO.paused)MTM_RADIO.pause();const f=favs().find(x=>x.id===id);if(!f)return;if(playing())return toast('انتظر انتهاء تنبيه المؤقت أو أوقفه أولًا');if(F&&F.phase==='focus'&&!F.paused)return toast('التلاوة غير متاحة أثناء جلسة التركيز');
  if(!QA){QA=new Audio();QA.preload='none';QA.onended=()=>{QS.i++;if(QS.i<QS.files.length)qLoad();else if(L('qrep',false)&&!QS.surah){QS.i=0;qLoad()}else{const was=QS.surah;QS.i=0;qSet('idle','');if(was)salGate(null,'أتممت الاستماع للسورة كاملة')}};QA.onerror=()=>{}}
  try{QA.pause()}catch{}QS={...QS,key:'S:'+id,rec:f.r,surah:id,files:surFilesFor(f),i:0,state:'loading',msg:'جارٍ تحميل التلاوة…'};qRefresh();await qLoad()};
 const favName=f=>`${qnameAll(f.r)} — سورة ${SURAH_N[f.s-1]} (${AYAH_N[f.s-1]} آية)`;
@@ -294,6 +294,10 @@ function salGate(cb,title){SALCB=cb;const m=document.createElement('div');m.clas
 window.salGateOk=()=>{salMark();const m=document.querySelector('[data-lock]');if(m&&m.remove)m.remove();const f=SALCB;SALCB=null;if(f)f()};
 let lastSalP=Date.now();function salPeriodic(){const ev=+L('salevery',30);if(ev&&Date.now()-lastSalP>=ev*60000){lastSalP=Date.now();if(!(F&&F.phase==='focus'&&!F.paused)&&!document.hidden)toast('﷽ اللهم صلِّ وسلم على نبينا محمد ﷺ')}}
 function pBanner(a){const b=document.querySelector('#pbn');if(!b)return;b.textContent='🕌 حان وقت صلاة '+a+' — قم توضأ وصلِّ';b.style.display='block';setTimeout(()=>{b.style.display='none'},90000)}
+let MTM_ADHAN=null;
+function playPrayerAdhan(prayer){try{if(QA){QA.pause();}if(MTM_ADHAN){MTM_ADHAN.pause();MTM_ADHAN.currentTime=0;}MTM_ADHAN=new Audio('./adhan_muhammad_rifaat.mp3');MTM_ADHAN.preload='auto';MTM_ADHAN.volume=1;const p=MTM_ADHAN.play();if(p&&p.catch)p.catch(()=>notify('حان موعد صلاة '+prayer,'حان وقت الصلاة. افتح MTM لتشغيل الأذان.',true));}catch(e){notify('حان موعد الصلاة','افتح MTM لتشغيل الأذان.',true)}}
+function prayerAdhanDialog(prayer){const wrap=document.createElement('div');wrap.className='mo';wrap.innerHTML=`<div><h3>🕌 حان وقت صلاة ${esc(prayer)}</h3><p class=mu>أذان الشيخ محمد رفعت</p><audio id=mtmAdhanPlayer controls autoplay playsinline style="width:100%" src="./adhan_muhammad_rifaat.mp3"></audio><p class=mu>بعد انتهاء الأذان اضغط إغلاق لعرض تذكير بالصلاة.</p><button class=p id=mtmAdhanClose>إغلاق</button></div>`;document.body.appendChild(wrap);const au=wrap.querySelector('audio');au.play().catch(()=>{});wrap.querySelector('#mtmAdhanClose').onclick=()=>{try{au.pause()}catch{}wrap.remove();modal(card(PCALL_AY[dayN()%PCALL_AY.length])+card(PCALL_H[dayN()%PCALL_H.length]))};wrap.onclick=e=>{if(e.target===wrap){try{au.pause()}catch{}wrap.remove()}}}
+
 const JAM=[['صَلَاةُ الْجَمَاعَةِ أَفْضَلُ مِنْ صَلَاةِ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً','رواه البخاري (645) ومسلم (650)'],['مَنْ غَدَا إِلَى الْمَسْجِدِ أَوْ رَاحَ، أَعَدَّ اللَّهُ لَهُ فِي الْجَنَّةِ نُزُلًا كُلَّمَا غَدَا أَوْ رَاحَ','رواه البخاري (662) ومسلم (669)'],['مَنْ تَطَهَّرَ فِي بَيْتِهِ ثُمَّ مَشَى إِلَى بَيْتٍ مِنْ بُيُوتِ اللَّهِ لِيَقْضِيَ فَرِيضَةً مِنْ فَرَائِضِ اللَّهِ، كَانَتْ خَطْوَتَاهُ إِحْدَاهُمَا تَحُطُّ خَطِيئَةً وَالْأُخْرَى تَرْفَعُ دَرَجَةً','رواه مسلم (666)'],['مَنْ صَلَّى الْعِشَاءَ فِي جَمَاعَةٍ فَكَأَنَّمَا قَامَ نِصْفَ اللَّيْلِ، وَمَنْ صَلَّى الصُّبْحَ فِي جَمَاعَةٍ فَكَأَنَّمَا صَلَّى اللَّيْلَ كُلَّهُ','رواه مسلم (656)']];
 const PCALL_AY=[['حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ وَقُومُوا لِلَّهِ قَانِتِينَ','سورة البقرة: 238',1,null,[[2,238,238]]],['إِنَّنِي أَنَا اللَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاعْبُدْنِي وَأَقِمِ الصَّلَاةَ لِذِكْرِي','سورة طه: 14',1,null,[[20,14,14]]],['اتْلُ مَا أُوحِيَ إِلَيْكَ مِنَ الْكِتَابِ وَأَقِمِ الصَّلَاةَ ۖ إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ ۗ وَلَذِكْرُ اللَّهِ أَكْبَرُ ۗ وَاللَّهُ يَعْلَمُ مَا تَصْنَعُونَ','سورة العنكبوت: 45',1,null,[[29,45,45]],'إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ'],['وَأَقِمِ الصَّلَاةَ طَرَفَيِ النَّهَارِ وَزُلَفًا مِّنَ اللَّيْلِ ۚ إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ ۚ ذَٰلِكَ ذِكْرَىٰ لِلذَّاكِرِينَ','سورة هود: 114',1,null,[[11,114,114]]],['قَدْ أَفْلَحَ الْمُؤْمِنُونَ ۝ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ','سورة المؤمنون: 1–2',1,null,[[23,1,2]]],C.prayer[0]];
 const PCALL_H=[['أَرَأَيْتُمْ لَوْ أَنَّ نَهَرًا بِبَابِ أَحَدِكُمْ يَغْتَسِلُ فِيهِ كُلَّ يَوْمٍ خَمْسًا، مَا تَقُولُ ذَلِكَ يُبْقِي مِنْ دَرَنِهِ؟ قَالُوا: لَا يُبْقِي مِنْ دَرَنِهِ شَيْئًا. قَالَ: فَذَلِكَ مِثْلُ الصَّلَوَاتِ الْخَمْسِ، يَمْحُو اللَّهُ بِهِنَّ الْخَطَايَا','رواه البخاري (528) ومسلم (667)'],['الصَّلَوَاتُ الْخَمْسُ، وَالْجُمُعَةُ إِلَى الْجُمُعَةِ، وَرَمَضَانُ إِلَى رَمَضَانَ، مُكَفِّرَاتٌ مَا بَيْنَهُنَّ إِذَا اجْتَنَبَ الْكَبَائِرَ','رواه مسلم (233)'],['مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ','رواه البخاري (574) ومسلم (635)'],...JAM];
@@ -303,7 +307,7 @@ function prayerCall(){const c=+L('pcall',0);S('pcall',c+1);modal(`<h3>${PCALL_TX
 const BT=['اشرب مياه 💧','اطلع شم شوية هواء نقي 🌿','ابتعد عن التليفون بأي طريقة علشان تفصل دماغك 📵','حاول متفكرش كتير علشان تريّح دماغك','قوم اتحرك وافرد ضهرك ورقبتك','بصّ لبعيد وريّح عينيك 👀','خد نفس عميق 3 مرات','متفتحش مواقع التواصل؛ هتنسى المذاكرة','لو تعبان غمّض عينيك دقيقتين'];
 const btips=()=>[0,1,2].map(i=>`<div>• ${BT[((F?F.seq:0)*3+i)%BT.length]}</div>`).join('');
 const afterBlock=()=>`<div class=mu>بعد المذاكرة — الحمد لله</div>${card(C.after[0])}${card(C.hamd[(F?F.seq:0)%C.hamd.length])}${card(C.keep[10])}`;
-window.tts=t=>{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return toast('المتصفح لا يدعم القراءة الصوتية');if(ss.speaking){ss.cancel();return}
+window.tts=t=>{if(MTM_RADIO&&!MTM_RADIO.paused)MTM_RADIO.pause();const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return toast('المتصفح لا يدعم القراءة الصوتية');if(ss.speaking){ss.cancel();return}
  if(playing()||(F&&F.phase==='focus'&&!F.paused))return toast('لا يمكن التشغيل الآن (تنبيه أو جلسة تركيز)');qPause();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.volume=qvol();const vs=ss.getVoices?ss.getVoices():[],v=vs.find(x=>/^ar/i.test(x.lang));if(vs.length&&!v)return toast('لا يوجد صوت عربي مثبّت على جهازك للقراءة الآلية');if(v)u.voice=v;ss.speak(u)};
 window.cp=async t=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return toast('تم النسخ')}}catch{}
  try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange&&a.setSelectionRange(0,99999);const ok=document.execCommand('copy');a.remove();if(ok)return toast('تم النسخ')}catch{}
@@ -379,7 +383,7 @@ const prayerTick=()=>{if(key()!==lastDay){lastDay=key();loadTimes().then(()=>{if
  const T=L('times');if(!T||T.day!==key()||!L('palert',true))return;const n=new Date(),pre=+L('pre',0),en=L('pen',{});
  PR.forEach(([k,a])=>{if(en[k]===false)return;const d=tmin(T.t[k]),i1=key()+k,i0=i1+'p';
   if(pre&&notified[i0]!==1&&n>=new Date(d-pre*60000)&&n<d){notified[i0]=1;S('notified',notified);toast('بقي '+pre+' دقائق على صلاة '+a);notify('Make Time Matter','بقي '+pre+' دقائق على صلاة '+a)}
-  if(notified[i1]!==1&&n>=d&&n-d<600000){notified[i1]=1;S('notified',notified);qPause();if(n-d<900000&&!playedSched(PS[i1]))alarmEl('prayer');toast('حان الآن موعد صلاة '+a);pBanner(a);notify('Make Time Matter','حان موعد صلاة '+a,true);if(!F){modal('<h3>حان موعد صلاة '+a+' — قم توضأ وصلِّ</h3>'+card(JAM[dayN()%JAM.length])+ctxCard('prayer'));if(cur==='home'||cur==='log')render()}}})};
+  if(notified[i1]!==1&&n>=d&&n-d<600000){notified[i1]=1;S('notified',notified);qPause();if(n-d<900000&&!playedSched(PS[i1]))alarmEl('prayer');toast('حان الآن موعد صلاة '+a);pBanner(a);notify('Make Time Matter','حان موعد صلاة '+a,true);if(F)playPrayerAdhan(a);else prayerAdhanDialog(a)}})};
 // focus engine v2: timestamps + scheduled audio + worker ticker
 let F=L('focus',null),ft,SCHS=[],FOCUS_WAKE=null;const BASE_TITLE=(document.title)||'Make Time Matter';
 async function focusWake(on){try{if(on&&navigator.wakeLock&&!FOCUS_WAKE)FOCUS_WAKE=await navigator.wakeLock.request('screen');else if(!on&&FOCUS_WAKE){await FOCUS_WAKE.release();FOCUS_WAKE=null}}catch{}}
@@ -485,7 +489,9 @@ V.times=async m=>{const u=L('profile');m.innerHTML='<h2>مواقيت الصلا�
  $('#tb').innerHTML=T?`<div class=mu>${esc(u.gov)} — ${T.day}${T.stale?' ⚠️ بيانات قديمة من '+T.day+' (لا يوجد اتصال)':''} — آخر تحديث ${T.fetched}</div>${[['Fajr','الفجر'],['Sunrise','الشروق'],...PR.slice(1)].map(([k,a])=>`<div class=row style="justify-content:space-between"><b>${a}</b><span dir=ltr>${hm12(T.t[k])}</span></div>`).join('')}<p class=mu>المصدر: Aladhan API (الهيئة المصرية العامة للمساحة). التنبيه يعمل ما دامت الصفحة مفتوحة؛ المتصفحات قد توقفه في الخلفية.</p>`:'<p>تعذر تحميل المواقيت. تحقق من الإنترنت ثم أعد المحاولة.</p><button class=p onclick="go(\'times\')">إعادة المحاولة</button>'};
 V.log=m=>{const l=L('plog',{}),d=l[key()]||{};const hist=[...Array(14)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-1-i);return key(x)}).filter(k=>l[k]);
  m.innerHTML=`<h2>سجل الصلاة</h2><div class=mu>${new Date().toLocaleDateString('ar-EG',{dateStyle:'full'})} — يبدأ كل يوم بسجل جديد</div><button onclick="newDay()">🔄 ابدأ يومًا جديدًا (يمسح تقرير صلوات اليوم)</button>${PR.map(([k,a])=>`<div class=c><b>هل صليت صلاة ${a}؟</b><div class=row><button onclick="pl('${k}',1)" ${d[k]===1?'class=p':''}>نعم، صليت</button><button onclick="pl('${k}',0)" ${d[k]===0?'class=p':''}>لا، لم أصلِّ بعد</button><span class=mu>${d[k]===undefined?'لم يتم تسجيل إجابة':d[k]?'صليتها':'لم أصلِّها بعد — يسّر الله لك'}</span></div></div>`).join('')}<div class=c><b>الأيام السابقة</b>${hist.map(k=>`<div class=mu>${k}: ${PR.map(([p,a])=>a+' '+(l[k][p]===1?'✔':l[k][p]===0?'✖':'–')).join(' · ')}</div>`).join('')||'<p class=mu>لا سجلات سابقة بعد.</p>'}</div>`};
-window.pl=(k,v)=>{const l=L('plog',{});(l[key()]=l[key()]||{})[k]=v;S('plog',l);render();if(v)modal('<h3>أذكار بعد الصلاة</h3>'+ctxCard('aft',1));else prayerCall()};
+const AYAT_KURSI_POST=['اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ'];
+const POST_PRAYER_HADITH='مَنْ قَرَأَ آيَةَ الْكُرْسِيِّ فِي دُبُرِ كُلِّ صَلَاةٍ مَكْتُوبَةٍ، لَمْ يَمْنَعْهُ مِنْ دُخُولِ الْجَنَّةِ إِلَّا أَنْ يَمُوتَ';
+window.pl=(k,v)=>{const l=L('plog',{});(l[key()]=l[key()]||{})[k]=v;S('plog',l);render();if(v)modal('<h3>أذكار بعد الصلاة</h3>'+ctxCard('aft',1)+`<div class=c><h3>آية الكرسي</h3><div class=ar>﴿${AYAT_KURSI_POST[0]}﴾</div><div class=mu>سورة البقرة: 255</div><button data-t="${esc(AYAT_KURSI_POST[0])}" onclick="cp(this.dataset.t)">نسخ الآية</button></div><div class=c><h3>فضل قراءتها بعد الصلاة</h3><div class=ar>«${POST_PRAYER_HADITH}»</div><div class=mu>رواه النسائي في السنن الكبرى، وصححه الألباني.</div><p class=mu>أي لا يحول بين قارئها وبين دخول الجنة إلا الموت.</p></div>`);else prayerCall()};
 V.fajr=m=>{m.innerHTML=`<h2>Fajr Journey</h2>${ctxCard('fajr',1)}<div class=c><b>شرح مبسط (من التطبيق وليس تفسيرًا رسميًا)</b><p>الآية تُبرز مكانة صلاة الفجر وقراءتها، والأحاديث تبيّن فضلها.</p></div><div class=c><b>نصائح للاستيقاظ</b><p>نم مبكرًا • جهّز مكان الصلاة • اضبط المنبه • ضع الهاتف بعيدًا • اطلب من أحد أهلك إيقاظك. وإن تعثّرت يومًا فابدأ من الغد بخطوة صغيرة.</p></div>`};
 V.dhikr=m=>{const t=L('cnt',{}),c=t.d===key()?t.c:{},sel=+L('dsel',0),x=D[sel],n=c[sel]||0;
  m.innerHTML=`<h2>التسبيح والأذكار</h2><div class=row>${D.map((d,i)=>`<button ${i===sel?'class=p':''} onclick="ds(${i})">${esc(d[0].length>22?d[0].slice(0,20)+'…':d[0])}</button>`).join('')}</div><div class=c><div class=ar>${esc(x[0])}</div><div class=mu>${esc(x[2])}</div><div class=big id=ct>${n}</div>${x[1]?`<div class=bar><i id=bi style="width:${Math.min(100,n/x[1]*100)}%"></i></div><div class=mu>العدد الوارد: ${x[1]}</div>`:'<div class=mu>لا عدد ثابت ثبت لهذا الذكر</div>'}<div class=row style="justify-content:center"><button class=p id=pl2>سبّح</button><button id=rz>تصفير</button><button data-t="${esc(x[0])}" onclick="fv(this.dataset.t)">★</button><button data-t="${esc(x[0])}" onclick="cp(this.dataset.t)">نسخ</button></div></div>`;
@@ -737,14 +743,15 @@ const i=PAGES.findIndex(p=>p[0]==='settings');PAGES.splice(i<0?PAGES.length:i,0,
 })();
 
 
-/* إذاعة القرآن الكريم من القاهرة — تشغيل اختياري */
+/* إذاعة القرآن الكريم من القاهرة — مشغل دائم أثناء التنقل داخل MTM */
+let MTM_RADIO=null;function radioAudio(){if(!MTM_RADIO){MTM_RADIO=new Audio();MTM_RADIO.preload='none';MTM_RADIO.src='https://stream.zeno.fm/tv0x28xvyc9uv';MTM_RADIO.addEventListener('error',()=>{const st=document.querySelector('#mtmRadioStatus');if(st)st.textContent='تعذر الوصول إلى البث حاليًا.'})}return MTM_RADIO}
 V.radio=m=>{
  const stream='https://stream.zeno.fm/tv0x28xvyc9uv';
  m.innerHTML=`<h2>📻 إذاعة القرآن الكريم من القاهرة</h2>
  <div class=c>
   <b>بث مباشر</b>
   <p class=mu>استمع إلى إذاعة القرآن الكريم مباشرة. لن يبدأ الصوت تلقائيًا؛ اضغط تشغيل عندما تكون مستعدًا.</p>
-  <audio id=mtmRadioAudio controls preload="none" style="width:100%;margin:12px 0"></audio>
+  <div class=mu>مشغل الإذاعة يستمر أثناء التنقل داخل MTM.</div>
   <div class=row>
    <button class=p id=mtmRadioPlay>▶ تشغيل البث</button>
    <button id=mtmRadioStop>■ إيقاف</button>
@@ -753,16 +760,14 @@ V.radio=m=>{
   <p class=mu>قد يتوقف البث أحيانًا بسبب مصدر الإذاعة أو الاتصال بالإنترنت. عند حدوث ذلك جرّب التشغيل مرة أخرى.</p>
  </div>
  <div class=mu>يبدأ الاتصال بالبث فقط بعد الضغط على تشغيل.</div>`;
- const a=m.querySelector('#mtmRadioAudio'), status=m.querySelector('#mtmRadioStatus');
+ const status=m.querySelector('#mtmRadioStatus'), persistent=radioAudio();if(!persistent.paused)status.textContent='يعمل البث الآن';
  m.querySelector('#mtmRadioPlay').onclick=async()=>{
-  if(!a.src)a.src=stream;
-  status.textContent='جارٍ الاتصال بالبث…';
-  try{await a.play();status.textContent='يعمل البث الآن'}catch(e){status.textContent='تعذر تشغيل البث. تحقق من الاتصال وحاول مرة أخرى.'}
+  qPause();if(MTM_ADHAN&&!MTM_ADHAN.paused)MTM_ADHAN.pause();status.textContent='جارٍ الاتصال بالبث…';
+  try{persistent.src=stream;await persistent.play();status.textContent='يعمل البث الآن'}catch(e){status.textContent='تعذر تشغيل البث. تحقق من الاتصال وحاول مرة أخرى.'}
  };
- m.querySelector('#mtmRadioStop').onclick=()=>{a.pause();a.removeAttribute('src');a.load();status.textContent='تم إيقاف البث'};
- a.addEventListener('playing',()=>status.textContent='يعمل البث الآن');
- a.addEventListener('waiting',()=>status.textContent='جارٍ تحميل البث…');
- a.addEventListener('error',()=>status.textContent='تعذر الوصول إلى البث حاليًا. حاول مرة أخرى لاحقًا.');
+ m.querySelector('#mtmRadioStop').onclick=()=>{persistent.pause();persistent.removeAttribute('src');persistent.load();status.textContent='تم إيقاف البث'};
+ persistent.addEventListener('playing',()=>{const st=document.querySelector('#mtmRadioStatus');if(st)st.textContent='يعمل البث الآن'});
+ persistent.addEventListener('waiting',()=>{const st=document.querySelector('#mtmRadioStatus');if(st)st.textContent='جارٍ تحميل البث…'});
 };
 
 const _profileAtBoot=L('profile');if(_profileAtBoot){cur='home';S('page','home')}

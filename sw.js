@@ -11,7 +11,8 @@ const APP_SHELL = [
   './icon-192.png',
   './icon-512.png',
   './logo.png',
-  './logo@2x.png'
+  './logo@2x.png',
+  './adhan_muhammad_rifaat.mp3'
 ];
 
 self.addEventListener('install', event => {
