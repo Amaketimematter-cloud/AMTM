@@ -1,6 +1,6 @@
 /* MTM service worker — GitHub Pages friendly */
 const CACHE_PREFIX = 'mtm-app-';
-const CACHE_NAME = CACHE_PREFIX + '1.3.0-lamp-restored2';
+const CACHE_NAME = CACHE_PREFIX + '1.3.1-tafsir';
 const APP_SHELL = [
   './',
   './index.html',
