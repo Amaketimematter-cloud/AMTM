@@ -1,80 +1,59 @@
-/* MTM service worker — GitHub Pages friendly */
-const CACHE_PREFIX = 'mtm-app-';
-const CACHE_NAME = CACHE_PREFIX + '1.3.1-tafsir';
-const APP_SHELL = [
-  './',
-  './index.html',
-  './manifest.json',
-  './favicon-32.png',
-  './favicon-48.png',
-  './icon-180.png',
-  './icon-192.png',
-  './icon-512.png',
-  './logo.png',
-  './logo@2x.png',
-  './adhan_muhammad_rifaat.mp3'
-];
+/* MTM service worker — يجعل البرنامج يفتح بدون إنترنت ويدعم التثبيت كتطبيق.
+   ضعه بجوار index.html بنفس الاسم sw.js. غيّر رقم VERSION عند كل تحديث ليظهر شريط «يتوفر تحديث». */
+const VERSION = 'mtm-app-v1.3.3';
+const CORE = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './favicon-32.png', './favicon-48.png'];
 
-self.addEventListener('install', event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL);
-    // First installation can take control immediately; later versions wait
-    // for the user's explicit choice in MTM's update prompt.
-    const existing = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    if (existing.length === 0) await self.skipWaiting();
-  })());
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))));
 });
 
-self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    const names = await caches.keys();
-    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME).map(name => caches.delete(name)));
+// التحديث لا يُفعَّل إلا عندما يضغط المستخدم «حدّث الآن» (يرسل البرنامج هذه الرسالة).
+self.addEventListener('message', e => {
+  if (e.data && e.data.type === 'MTM_SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k.startsWith('mtm-app-') && k !== VERSION) await caches.delete(k);
     await self.clients.claim();
   })());
 });
 
-self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'MTM_SKIP_WAITING') self.skipWaiting();
+async function networkFirst(req) {
+  const c = await caches.open(VERSION);
+  try {
+    const r = await fetch(req);
+    if (r && r.ok && r.type === 'basic') c.put(req, r.clone()).catch(() => {});
+    return r;
+  } catch (err) {
+    const hit = await c.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    if (req.mode === 'navigate') return (await c.match('./index.html')) || (await c.match('./')) || Response.error();
+    return Response.error();
+  }
+}
+
+async function staleWhileRevalidate(req) {
+  const c = await caches.open(VERSION + '-fonts');
+  const hit = await c.match(req);
+  const net = fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone()).catch(() => {}); return r; }).catch(() => hit);
+  return hit || net;
+}
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const u = new URL(req.url);
+  if (req.mode === 'navigate' || u.origin === self.location.origin) { e.respondWith(networkFirst(req)); return; }
+  if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com') { e.respondWith(staleWhileRevalidate(req)); return; }
+  // باقي الطلبات (واجهات القرآن والمواقيت والصوت) تمر مباشرة كما هي.
 });
 
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET') return;
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-
-  // Always check the network first for page navigations so published updates
-  // can be discovered; use the cached shell if the device is offline.
-  if (request.mode === 'navigate') {
-    event.respondWith((async () => {
-      try {
-        const response = await fetch(request);
-        if (response && response.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          cache.put('./index.html', response.clone());
-        }
-        return response;
-      } catch (error) {
-        return (await caches.match('./index.html')) || (await caches.match('./'));
-      }
-    })());
-    return;
-  }
-
-  // App-shell assets: cached response first, then network.
-  event.respondWith((async () => {
-    const cached = await caches.match(request);
-    if (cached) return cached;
-    try {
-      const response = await fetch(request);
-      if (response && response.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        cache.put(request, response.clone());
-      }
-      return response;
-    } catch (error) {
-      return Response.error();
-    }
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of all) { if ('focus' in c) return c.focus(); }
+    if (self.clients.openWindow) return self.clients.openWindow('./');
   })());
 });
